@@ -1150,6 +1150,180 @@
       }
     }
 
+    /* Floating Tu Jaane Na Mini Player Dock */
+    .song-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 55;
+      width: 268px;
+      padding: 10px 12px 12px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(28, 15, 26, 0.88), rgba(14, 8, 16, 0.92));
+      border: 1px solid rgba(240, 207, 142, 0.32);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6), 0 0 26px rgba(240, 207, 142, 0.16);
+      opacity: 0;
+      transform: translateY(22px);
+      pointer-events: none;
+      transition: opacity 0.5s var(--ease-silk), transform 0.5s var(--ease-spring);
+    }
+
+    .song-dock.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .song-dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .song-dock.collapsed .song-dock-head {
+      margin-bottom: 0;
+    }
+
+    .song-meta {
+      min-width: 0;
+      text-align: left;
+    }
+
+    .song-title {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      color: var(--gold-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-artist {
+      font-size: 11px;
+      color: var(--ivory-muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-head-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-ctrl {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 207, 142, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-soft);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .mini-ctrl:hover {
+      border-color: var(--gold);
+      background: rgba(240, 207, 142, 0.16);
+    }
+
+    .yt-frame-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0810;
+      border: 1px solid rgba(240, 207, 142, 0.18);
+      transition: max-height 0.4s var(--ease-silk), opacity 0.35s ease;
+      max-height: 160px;
+      opacity: 1;
+    }
+
+    .song-dock.collapsed .yt-frame-wrap,
+    .song-dock.piano-mode .yt-frame-wrap {
+      max-height: 0;
+      opacity: 0;
+      border-width: 0;
+      pointer-events: none;
+    }
+
+    .yt-frame-wrap iframe,
+    #ytPlayerMount {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .song-dock-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .song-dock.collapsed .song-dock-foot {
+      display: none;
+    }
+
+    .dock-pill {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--gold-soft);
+      background: rgba(240, 207, 142, 0.1);
+      border: 1px solid rgba(240, 207, 142, 0.28);
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .dock-pill:hover {
+      background: rgba(240, 207, 142, 0.2);
+      border-color: var(--gold);
+    }
+
+    .lyric-whisper {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 12px;
+      color: var(--rose);
+      margin-top: 6px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .song-dock.collapsed .lyric-whisper {
+      display: none;
+    }
+
+    @media (max-width: 560px) {
+      .song-dock {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        width: auto;
+      }
+      .chapter-letter,
+      .chapter-finale {
+        padding-bottom: 185px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .couple-photo,
       .crest-svg,
@@ -1470,6 +1644,30 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating Tu Jaane Na Official YouTube Mini-Player (with Piano Fallback) -->
+  <aside class="song-dock" id="songDock" aria-label="Romantic song player">
+    <div class="song-dock-head">
+      <div class="song-meta">
+        <div class="song-title" id="songTitleText">♪ Tu Jaane Na</div>
+        <div class="song-artist" id="songArtistText">Atif Aslam · Pritam</div>
+      </div>
+      <div class="song-head-btns">
+        <button class="mini-ctrl" id="dockPlayBtn" type="button" aria-label="Play or pause song" title="Play / Pause">❚❚</button>
+        <button class="mini-ctrl" id="dockCollapseBtn" type="button" aria-label="Minimize or expand player" title="Minimize">▾</button>
+      </div>
+    </div>
+    <div class="yt-frame-wrap">
+      <div id="ytPlayerMount"></div>
+    </div>
+    <div class="lyric-whisper" id="lyricWhisper">
+      “Kaise batayein kyun tujhko chahein…”
+    </div>
+    <div class="song-dock-foot">
+      <button class="dock-pill" id="switchModeBtn" type="button">Switch to Piano</button>
+      <a class="dock-pill" href="https://www.youtube.com/watch?v=P8PWN1OmZOA" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+    </div>
+  </aside>
 
   <script>
     (() => {
@@ -2065,6 +2263,13 @@
       const dots = Array.from(document.querySelectorAll(".chapter-dot"));
       const musicBtn = document.getElementById("musicBtn");
       const musicLabel = document.getElementById("musicLabel");
+      const songDock = document.getElementById("songDock");
+      const songTitleText = document.getElementById("songTitleText");
+      const songArtistText = document.getElementById("songArtistText");
+      const lyricWhisper = document.getElementById("lyricWhisper");
+      const dockPlayBtn = document.getElementById("dockPlayBtn");
+      const dockCollapseBtn = document.getElementById("dockCollapseBtn");
+      const switchModeBtn = document.getElementById("switchModeBtn");
       const revealBloom = document.getElementById("revealBloom");
       const toastEl = document.getElementById("toast");
       let currentChapter = 1;
@@ -2073,13 +2278,223 @@
       function updateMusicUI(playing) {
         musicBtn.classList.toggle("playing", playing);
         musicLabel.textContent = playing ? "Playing" : "Music";
+        if (dockPlayBtn) {
+          dockPlayBtn.textContent = playing ? "❚❚" : "▶";
+        }
       }
+
+      /* Official YouTube Song Controller: Tu Jaane Na (Atif Aslam · Tips Official) */
+      const YT_TRACKS = [
+        "P8PWN1OmZOA", // Tu Jaane Na Lyrical - Tips Official
+        "53l2DkivxJs"  // Tu Jaane Na Full Video - Tips Official (backup)
+      ];
+
+      const soundtrack = {
+        mode: "youtube", // "youtube" | "piano"
+        ytPlayer: null,
+        ytReady: false,
+        ytPlaying: false,
+        ytTrackIdx: 0,
+        pendingPlay: false,
+        fallbackTimer: null,
+
+        loadApi() {
+          if (window.YT && window.YT.Player) {
+            this.initPlayer();
+            return;
+          }
+          if (document.getElementById("yt-iframe-api")) return;
+          const prev = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = () => {
+            if (typeof prev === "function") prev();
+            this.initPlayer();
+          };
+          const tag = document.createElement("script");
+          tag.id = "yt-iframe-api";
+          tag.src = "https://www.youtube.com/iframe_api";
+          tag.onerror = () => {
+            if (this.pendingPlay) this.fallbackToPiano("YouTube unavailable — playing soft piano instead");
+          };
+          document.head.appendChild(tag);
+        },
+
+        initPlayer() {
+          if (this.ytPlayer || !document.getElementById("ytPlayerMount")) return;
+          try {
+            this.ytPlayer = new YT.Player("ytPlayerMount", {
+              videoId: YT_TRACKS[this.ytTrackIdx],
+              playerVars: {
+                autoplay: 0,
+                controls: 1,
+                rel: 0,
+                modestbranding: 1,
+                playsinline: 1,
+                loop: 1,
+                playlist: YT_TRACKS[this.ytTrackIdx],
+                enablejsapi: 1
+              },
+              events: {
+                onReady: () => {
+                  this.ytReady = true;
+                  if (this.pendingPlay && this.mode === "youtube") {
+                    this.pendingPlay = false;
+                    this.playYoutube();
+                  }
+                },
+                onStateChange: (ev) => {
+                  if (this.mode !== "youtube") return;
+                  if (ev.data === YT.PlayerState.PLAYING) {
+                    clearTimeout(this.fallbackTimer);
+                    this.ytPlaying = true;
+                    this.syncDockUI();
+                    updateMusicUI(true);
+                  } else if (ev.data === YT.PlayerState.PAUSED) {
+                    this.ytPlaying = false;
+                    updateMusicUI(false);
+                  } else if (ev.data === YT.PlayerState.ENDED) {
+                    try {
+                      this.ytPlayer.seekTo(0, true);
+                      this.ytPlayer.playVideo();
+                    } catch (_) {}
+                  }
+                },
+                onError: () => {
+                  if (this.ytTrackIdx + 1 < YT_TRACKS.length) {
+                    this.ytTrackIdx++;
+                    try {
+                      this.ytPlayer.loadVideoById(YT_TRACKS[this.ytTrackIdx]);
+                      return;
+                    } catch (_) {}
+                  }
+                  this.fallbackToPiano("Playing soft romantic piano (tap YouTube ↗ for song)");
+                }
+              }
+            });
+          } catch (_) {
+            if (this.pendingPlay) this.fallbackToPiano("Playing soft romantic piano instead");
+          }
+        },
+
+        playYoutube() {
+          try {
+            this.ytPlayer.unMute();
+            this.ytPlayer.setVolume(100);
+            this.ytPlayer.playVideo();
+            this.ytPlaying = true;
+            updateMusicUI(true);
+          } catch (_) {}
+        },
+
+        syncDockUI() {
+          if (this.mode === "youtube") {
+            songDock.classList.remove("piano-mode");
+            songTitleText.textContent = "♪ Tu Jaane Na";
+            songArtistText.textContent = "Atif Aslam · Pritam";
+            lyricWhisper.textContent = "“Kaise batayein kyun tujhko chahein…”";
+            switchModeBtn.textContent = "Switch to Piano";
+          } else {
+            songDock.classList.add("piano-mode");
+            songTitleText.textContent = "♪ Midnight Piano";
+            songArtistText.textContent = "Romantic Instrumental";
+            lyricWhisper.textContent = "“Hamesha tumhara, meri Anshii…”";
+            switchModeBtn.textContent = "Play Tu Jaane Na";
+          }
+        },
+
+        fallbackToPiano(msg) {
+          clearTimeout(this.fallbackTimer);
+          this.pendingPlay = false;
+          this.mode = "piano";
+          this.ytPlaying = false;
+          this.syncDockUI();
+          melody.start();
+          if (msg) showToast(msg);
+        },
+
+        isAnyPlaying() {
+          return this.mode === "youtube" ? this.ytPlaying : melody.isPlaying;
+        },
+
+        start() {
+          songDock.classList.add("open");
+          this.syncDockUI();
+          if (this.mode === "youtube") {
+            melody.pause();
+            if (this.ytReady && this.ytPlayer) {
+              this.playYoutube();
+              clearTimeout(this.fallbackTimer);
+              this.fallbackTimer = setTimeout(() => {
+                if (!this.ytPlaying && this.mode === "youtube") {
+                  showToast("Tap play on Tu Jaane Na below, or switch to Piano");
+                }
+              }, 3600);
+            } else {
+              this.pendingPlay = true;
+              this.loadApi();
+              clearTimeout(this.fallbackTimer);
+              this.fallbackTimer = setTimeout(() => {
+                if (!this.ytReady && this.pendingPlay) {
+                  this.fallbackToPiano("Playing romantic piano — YouTube didn't respond");
+                }
+              }, 6000);
+            }
+          } else {
+            melody.start();
+          }
+        },
+
+        pause() {
+          clearTimeout(this.fallbackTimer);
+          this.pendingPlay = false;
+          if (this.mode === "youtube" && this.ytReady && this.ytPlayer) {
+            try { this.ytPlayer.pauseVideo(); } catch (_) {}
+            this.ytPlaying = false;
+            updateMusicUI(false);
+          } else {
+            melody.pause();
+          }
+        },
+
+        toggle() {
+          songDock.classList.add("open");
+          if (this.isAnyPlaying()) this.pause();
+          else this.start();
+        },
+
+        switchMode() {
+          if (this.mode === "youtube") {
+            try { if (this.ytPlayer && this.ytReady) this.ytPlayer.pauseVideo(); } catch (_) {}
+            this.ytPlaying = false;
+            this.mode = "piano";
+            this.syncDockUI();
+            melody.start();
+            showToast("Switched to Soft Romantic Piano");
+          } else {
+            melody.pause();
+            this.mode = "youtube";
+            this.syncDockUI();
+            this.start();
+            showToast("Now playing: Tu Jaane Na — Atif Aslam");
+          }
+        }
+      };
+
+      // Preload YouTube player quietly so clicking Open Surprise starts cleanly
+      soundtrack.loadApi();
+
+      dockPlayBtn.addEventListener("click", () => soundtrack.toggle());
+      switchModeBtn.addEventListener("click", () => soundtrack.switchMode());
+      dockCollapseBtn.addEventListener("click", () => {
+        const collapsed = songDock.classList.toggle("collapsed");
+        dockCollapseBtn.textContent = collapsed ? "▴" : "▾";
+        dockCollapseBtn.title = collapsed ? "Expand" : "Minimize";
+      });
 
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3600);
       }
 
       function spawnDomHearts(x, y, count = 6) {
@@ -2134,7 +2549,7 @@
             revealLetterParagraphs();
           } else if (num === 3) {
             petalIntensity = 1.65;
-            melody.unlockShimmer();
+            if (soundtrack.mode === "piano") melody.unlockShimmer();
             chapters[3].classList.remove("revealed");
             requestAnimationFrame(() => {
               setTimeout(() => {
@@ -2160,16 +2575,16 @@
 
       // Chapter 1 Primary Button
       document.getElementById("openSurpriseBtn").addEventListener("click", (e) => {
-        melody.start();
+        soundtrack.start();
         fireworkSalvo(4, false);
         spawnDomHearts(e.clientX || W / 2, e.clientY || H / 2, 10);
         goToChapter(2, false);
-        showToast("Happy New Year, meri Anshii — song started for you");
+        showToast("Playing: Tu Jaane Na — Kaise batayein kyun tujhko chahein");
       });
 
       // Chapter 2 Second Primary Button -> Photo Reveal
       document.getElementById("revealPhotoBtn").addEventListener("click", (e) => {
-        if (!melody.isPlaying) melody.start();
+        if (!soundtrack.isAnyPlaying()) soundtrack.start();
         melody.playChimeSparkle();
         spawnDomHearts(e.clientX || W / 2, e.clientY || H / 2, 14);
         goToChapter(3, true);
@@ -2179,12 +2594,12 @@
       dots.forEach((dot) => {
         dot.addEventListener("click", () => {
           const target = Number(dot.dataset.goto);
-          if (target > 1 && !melody.isPlaying) melody.start();
+          if (target > 1 && !soundtrack.isAnyPlaying()) soundtrack.start();
           goToChapter(target, target === 3);
         });
       });
 
-      musicBtn.addEventListener("click", () => melody.toggle());
+      musicBtn.addEventListener("click", () => soundtrack.toggle());
       document.getElementById("sparkBtn").addEventListener("click", () => {
         fireworkSalvo(4, true);
         melody.playChimeSparkle();
